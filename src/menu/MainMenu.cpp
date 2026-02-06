@@ -1,9 +1,9 @@
 #include "MainMenu.h"
+#include "main/FanControl.h"
 
 MainMenu::MainMenu() : Menu("Main"){
-	this->addEntry(MenuEntry{"Measurings",0,0});
-	this->addEntry(MenuEntry{"Laptracker",0,1});
-	this->addEntry(MenuEntry{"Settings",0,2});
+	this->addEntry(MenuEntry{"FanControl",0,0});
+
 }
 
 //actions before and after
@@ -19,7 +19,7 @@ void MainMenu::buttonAction(byte id){
 	switch (id)
 	{
 		case 0:
-			/* code */
+			menuController->setActiveWindow(new FanControl());
 			break;
 		case 1:
 			/* code */

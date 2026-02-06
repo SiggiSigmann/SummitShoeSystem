@@ -52,6 +52,8 @@ class MenuController{
 		void setActiveWindow(Window*);
 		void oneWindowBack();
 		void windowBack();
+
+		void handleButtonLogic(int pin, bool &isPressedState, bool &isLongPress, unsigned long &lastTime, std::function<void()> shortAction, std::function<void()> longAction); 
 };
 
 

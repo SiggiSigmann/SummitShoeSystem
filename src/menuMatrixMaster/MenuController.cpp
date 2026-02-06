@@ -1,4 +1,5 @@
 #include "MenuController.h"
+#include "menuMatrixMaster/periferals/display.h"
 
 MenuController::MenuController(Window* startWindow){
 	pinMode(OKBUTTON, INPUT);
@@ -50,78 +51,54 @@ void MenuController::buttonDown(){
 	this->activeWindow->buttonDown();
 }
 
-void MenuController::processButton(){
-	if(digitalRead(OKBUTTON)){
-		if(!next){
-			pressedNext = millis();
-			this->buttonNext();
-			next = true;
-		}else{
-			if(longnext){
-				if(FREQUENZE<millis()-pressedNext){
-					pressedNext = millis();
-					this->buttonPrev();
-				}
-			}else{
-				if(LONGEPRESS<millis()-pressedNext){
-					pressedNext = millis();
-					longnext=true;
-					this->buttonNext();
-				}
-			}
-		}
-	}else{
-		next = false;
-		longnext=false;
-	}
+void MenuController::processButton() {
+    // Check each button using a shared logic handler
+    handleButtonLogic(OKBUTTON, next, longnext, pressedNext, [this]() { this->buttonNext(); }, [this]() { this->buttonPrev(); });
+    handleButtonLogic(DOWNBUTTON, down, longdown, pressedDown, [this]() { this->buttonDown(); }, [this]() { this->buttonDown(); });
+    handleButtonLogic(UPBUTTON, up, longup, pressedUp, [this]() { this->buttonUp(); }, [this]() { this->buttonUp(); });
+}
 
-	if(digitalRead(DOWNBUTTON)){
-		if(!down){
-			pressedDown = millis();
-			this->buttonDown();
-			down = true;
-		}else{
-			if(longdown){
-				if(FREQUENZE<millis()-pressedDown){
-					pressedDown = millis();
-					this->buttonDown();
-				}
-			}else{
-				if(LONGEPRESS<millis()-pressedDown){
-					pressedDown = millis();
-					longdown=true;
-					this->buttonDown();
-				}
-			}
-		}
-	}else{
-		down = false;
-		longdown = false;
-	}
+// Helper method to keep things clean
+void MenuController::handleButtonLogic(int pin, bool &isPressedState, bool &isLongPress, unsigned long &lastTime, 
+                                       std::function<void()> shortAction, std::function<void()> longAction) {
+    
+    bool physicalPress = digitalRead(pin);
 
-	if(digitalRead(UPBUTTON)){
-		if(!up){
-			pressedUp = millis();
-			this->buttonUp();
-			up = true;
-		}else{
-			if(longup){
-				if(FREQUENZE<millis()-pressedUp){
-					pressedUp = millis();
-					this->buttonUp();
-				}
-			}else{
-				if(LONGEPRESS<millis()-pressedUp){
-					pressedUp = millis();
-					longup=true;
-					this->buttonUp();
-				}
-			}
-		}
-	}else{
-		up = false;
-		longup = false;
-	}
+    if (physicalPress) {
+        if (!isPressedState) {
+            // Start the timer on initial press
+            lastTime = millis();
+            isPressedState = true;
+            isLongPress = false; 
+        } else {
+            unsigned long duration = millis() - lastTime;
+
+            // Check if we just crossed into Long Press territory
+            if (!isLongPress && duration > LONGEPRESS) {
+                isLongPress = true;
+                lastTime = millis(); // Reset timer for frequency repeat
+                longAction();        // First Long Press trigger
+            } 
+            // Handle repeating Long Press
+            else if (isLongPress && duration > FREQUENZE) {
+                lastTime = millis();
+                longAction();
+            }
+        }
+    } else {
+        // --- BUTTON RELEASED ---
+        if (isPressedState) {
+            unsigned long duration = millis() - lastTime;
+
+            // Only trigger short action if we never reached Long Press state
+            if (!isLongPress) {
+                shortAction();
+            }
+            
+            isPressedState = false;
+            isLongPress = false;
+        }
+    }
 }
 
 void MenuController::setActiveWindow(Window* newWindow){

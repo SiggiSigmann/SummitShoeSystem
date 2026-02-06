@@ -3,26 +3,17 @@
 #include <WiFi.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-#include <Adafruit_Sensor.h>
-#include <Adafruit_BME280.h>
-
 #include "menuMatrixMaster/MenuFramework.h"
-#include "menuStruct/MainMenu.h"
+#include "menu/MainMenu.h"
 
-
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET -1
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+#include "menuMatrixMaster/periferals/fan.h"
+#include "menuMatrixMaster/periferals/sensors.h"
+#include "menuMatrixMaster/periferals/display.h"
 
 #define I2C_SDA 8
 #define I2C_SCL 9
-Adafruit_BME280 bmpR;
-Adafruit_BME280 bmpL;
-Adafruit_BME280 bmpC(7, 6, 5,  4);
 
-#define fanR 3
-#define fanL 10
+
 
 /*
   todo ts:
@@ -88,9 +79,8 @@ void setup() {
   display.println("center SPI BME OK");
   display.display();
   delay(50);
-
-  pinMode(fanR, OUTPUT);
-  pinMode(fanL, OUTPUT);
+  pinMode(FANR, OUTPUT);
+  pinMode(FANL, OUTPUT);
   display.println("GPIO Setup");
   display.display();
   delay(50);
@@ -121,39 +111,18 @@ void setup() {
 	display.setTextSize(0);
 	display.setTextColor(WHITE);
 	display.display();
-}
 
+  toastManager->addToast(new Toast("Welcome", 2000));
+}
+/*
 /*
  * handle BME280 calibration data
-*/
-float tempR = 0;
-float pressureR = 0;
-float humidityR = 0;
 
-float tempL = 0;
-float pressureL = 0;
-float humidityL = 0;
 
-float tempC = 0;
-float pressureC = 0;
-float humidityC = 0;
-void getData(){
-  humidityR = bmpR.readHumidity();
-  tempR = bmpR.readTemperature();
-  pressureR = bmpR.readPressure() / 100.0F;
-
-  humidityL = bmpL.readHumidity();
-  tempL = bmpL.readTemperature();
-  pressureL = bmpL.readPressure() / 100.0F;
-
-  humidityC = bmpC.readHumidity();
-  tempC = bmpC.readTemperature();
-  pressureC = bmpC.readPressure() / 100.0F;
-}
 
 /*
 * draw functions
-*/
+*
 #define blades 4.0
 #define radius 12
 void drawFan(int centerX, int centerY, float rotation) {
@@ -223,7 +192,7 @@ void printFPS(){
 
 /*
   * controll functions
-*/
+*
 #define screens 5
 int screen = 1;
 bool done0 = false;
@@ -259,8 +228,8 @@ void handleButtons(){
 }
 
 void controllOutput(){
-  digitalWrite(fanL, runFanL);
-  digitalWrite(fanR, runFanR);
+  digitalWrite(FANL, runFanL);
+  digitalWrite(FANR, runFanR);
 }
 
 void backgroundTasks(){
@@ -268,7 +237,7 @@ void backgroundTasks(){
 }
 /*
   * screens
-*/
+*
 void drawSensorOverview() {
   display.clearDisplay();
   display.setCursor(0, 0);
@@ -368,10 +337,10 @@ void controllTest(){
 }
 
 unsigned long lastUpdate = millis();
-int oldScreen = 0;
+int oldScreen = 0;*/
 void loop() {
   
-  getData();
+  //getData();
   
   menuController->run();		//draw and handel Buttons
   /*rotateAnimation();

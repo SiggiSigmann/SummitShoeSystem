@@ -3,7 +3,7 @@
 
 //puttons for menu
 #define OKBUTTON 2
-#define DOWNBUTTON 1
-#define UPBUTTON 0
+#define DOWNBUTTON 0
+#define UPBUTTON 1
 
 #endif
