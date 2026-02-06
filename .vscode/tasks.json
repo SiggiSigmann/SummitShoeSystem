@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Clean PlatformIO project",
+			"type": "shell",
+			"command": "platformio run --target clean"
+		},
+		{
+			"label": "Build PlatformIO project",
+			"type": "shell",
+			"command": "platformio run -e esp32c3_supermini"
+		},
+		{
+			"label": "Rebuild PlatformIO project",
+			"type": "shell",
+			"command": "platformio run -e esp32c3_supermini"
+		},
+		{
+			"label": "Build after fix",
+			"type": "shell",
+			"command": "platformio run -e esp32c3_supermini"
+		},
+		{
+			"label": "Clean project",
+			"type": "shell",
+			"command": "platformio run --target clean"
+		},
+		{
+			"label": "Build with new library",
+			"type": "shell",
+			"command": "platformio run -e esp32c3_supermini"
+		}
+	]
+}
