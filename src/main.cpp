@@ -4,7 +4,11 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Adafruit_Sensor.h>
-#include <Adafruit_BME280.h> // Jetzt die richtige Library für ID 0x58
+#include <Adafruit_BME280.h>
+
+#include "menuMatrixMaster/MenuFramework.h"
+#include "menuStruct/MainMenu.h"
+
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -13,14 +17,9 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
 #define I2C_SDA 8
 #define I2C_SCL 9
-
 Adafruit_BME280 bmpR;
 Adafruit_BME280 bmpL;
 Adafruit_BME280 bmpC(7, 6, 5,  4);
-
-#define buttonR 0
-#define buttonL 1
-#define buttonC 2
 
 #define fanR 3
 #define fanL 10
@@ -38,11 +37,13 @@ Adafruit_BME280 bmpC(7, 6, 5,  4);
     - min max values
     - graphs
     - show time
-
+    - update libraries
 */
-
+MenuController* menuController;
 void setup() {
   Serial.begin(115200);
+
+  menuController = new MenuController(new MainMenu());
 
   while (!Wire.begin(I2C_SDA, I2C_SCL)) {
     Serial.println("Retry starting Wire2");
@@ -88,9 +89,6 @@ void setup() {
   display.display();
   delay(50);
 
-  pinMode(buttonR, INPUT); 
-  pinMode(buttonL, INPUT);
-  pinMode(buttonC, INPUT);
   pinMode(fanR, OUTPUT);
   pinMode(fanL, OUTPUT);
   display.println("GPIO Setup");
@@ -98,26 +96,31 @@ void setup() {
   delay(50);
 
   for(byte i = 0;i < 4; i++){
-  display.setTextSize(2);
-  display.setCursor(10,50);
-  display.fillRect(0, 49, SCREEN_WIDTH, 20, BLACK);
-  display.setTextColor(BLACK, WHITE);
-  display.fillRect(0, 49, SCREEN_WIDTH, 20, WHITE );
-  display.println("start app");
-  display.setTextColor(WHITE, BLACK);
-  display.display();
-  delay(300);
+    display.setTextSize(2);
+    display.setCursor(10,50);
+    display.fillRect(0, 49, SCREEN_WIDTH, 20, BLACK);
+    display.setTextColor(BLACK, WHITE);
+    display.fillRect(0, 49, SCREEN_WIDTH, 20, WHITE );
+    display.println("start app");
+    display.setTextColor(WHITE, BLACK);
+    display.display();
+    delay(300);
 
-  display.setCursor(10,50);
-  display.fillRect(0, 49, SCREEN_WIDTH, 20, WHITE);
-  display.setTextColor(WHITE, BLACK);
-  display.fillRect(0, 49, SCREEN_WIDTH, 20, BLACK );
-  display.println("start app");
-  display.setTextColor(BLACK, WHITE);
-  display.display();
-  delay(300);
+    display.setCursor(10,50);
+    display.fillRect(0, 49, SCREEN_WIDTH, 20, WHITE);
+    display.setTextColor(WHITE, BLACK);
+    display.fillRect(0, 49, SCREEN_WIDTH, 20, BLACK );
+    display.println("start app");
+    display.setTextColor(BLACK, WHITE);
+    display.display();
+    delay(300);
   }
   display.setTextColor(WHITE, BLACK);
+
+  display.clearDisplay();
+	display.setTextSize(0);
+	display.setTextColor(WHITE);
+	display.display();
 }
 
 /*
@@ -367,9 +370,11 @@ void controllTest(){
 unsigned long lastUpdate = millis();
 int oldScreen = 0;
 void loop() {
+  
   getData();
-  handleButtons();
-  rotateAnimation();
+  
+  menuController->run();		//draw and handel Buttons
+  /*rotateAnimation();
   controllOutput();
   backgroundTasks();
   
@@ -400,5 +405,5 @@ void loop() {
       break;
   }
   printFPS();
-  display.display();
+  display.display();*/
 }
