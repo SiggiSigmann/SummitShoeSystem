@@ -19,4 +19,6 @@ extern Adafruit_BME280 bmpR;
 extern Adafruit_BME280 bmpL;
 extern Adafruit_BME280 bmpC;
 
+extern void getData();
+
 #endif

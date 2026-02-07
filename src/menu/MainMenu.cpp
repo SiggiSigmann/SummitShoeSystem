@@ -1,8 +1,10 @@
 #include "MainMenu.h"
 #include "main/FanControl.h"
+#include "main/Sensor.h"
 
 MainMenu::MainMenu() : Menu("Main"){
 	this->addEntry(MenuEntry{"FanControl",0,0});
+	this->addEntry(MenuEntry{"SensorView",0,1});
 
 }
 
@@ -22,7 +24,7 @@ void MainMenu::buttonAction(byte id){
 			menuController->setActiveWindow(new FanControl());
 			break;
 		case 1:
-			/* code */
+			menuController->setActiveWindow(new Sensor());
 			break;
 		case 2:
 			

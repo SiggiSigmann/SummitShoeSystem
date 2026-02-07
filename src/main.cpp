@@ -343,6 +343,8 @@ void loop() {
   //getData();
   
   menuController->run();		//draw and handel Buttons
+  getData();
+  display.clearDisplay();
   /*rotateAnimation();
   controllOutput();
   backgroundTasks();
