@@ -5,6 +5,7 @@
 MainMenu::MainMenu() : Menu("Main"){
 	this->addEntry(MenuEntry{"FanControl",0,0});
 	this->addEntry(MenuEntry{"SensorView",0,1});
+	this->addEntry(MenuEntry{"ChipInfo",0,2});
 
 }
 
@@ -27,7 +28,7 @@ void MainMenu::buttonAction(byte id){
 			menuController->setActiveWindow(new Sensor());
 			break;
 		case 2:
-			
+			menuController->setActiveWindow(new ChipInfo());
 			break;
 		
 		default:
