@@ -1,5 +1,5 @@
 #include "SensorView.h"
-#include "../../../menuMatrixMaster/periferals/fan.h"
+#include "../../../menuMatrixMaster/periferals/FanControl.h"
 #include "../../../menuMatrixMaster/periferals/sensors.h"
 
 SensorView::SensorView():Menu("BME View"){	
@@ -37,34 +37,34 @@ void SensorView::menuDraw(){
 String SensorView::updateEntry(byte id){
 	switch (id){
 	case 0:
-		return "R HUM: "+String(humidityR)+"%";
+		return "R HUM: "+String(bmeR.getHumidity())+"%";
 		break;
 	case 1:
-		return "R TEMP: "+String(tempR)+"C";
+		return "R TEMP: "+String(bmeR.getTemp())+"C";
 		break;
 	case 2:
-		return "R PRES: "+String(pressureR)+"hPa";
+		return "R PRES: "+String(bmeR.getPressure())+"hPa";
 		break;
 
 	case 3:
-		return "C TEMP: "+String(tempC)+"C";
+		return "C TEMP: "+String(bmeC.getTemp())+"C";
 		break;
 	case 4:
-		return "C PRES: "+String(pressureC)+"hPa";
+		return "C PRES: "+String(bmeC.getPressure())+"hPa";
 		break;
 	case 5:
-		return "C HUM: "+String(humidityC)+"%";
+		return "C HUM: "+String(bmeC.getHumidity())+"%";
 		break;
 
 
 	case 6:
-		return "L TEMP: "+String(tempL)+"C";
+		return "L TEMP: "+String(bmeL.getTemp())+"C";
 		break;
 	case 7:
-		return "L PRES: "+String(pressureL)+"hPa";
+		return "L PRES: "+String(bmeL.getPressure())+"hPa";
 		break;
 	default:
-		return "L HUM: "+String(humidityL)+"%";
+		return "L HUM: "+String(bmeL.getHumidity())+"%";
 		break;
 	}
 }

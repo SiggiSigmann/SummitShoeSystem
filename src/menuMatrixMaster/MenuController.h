@@ -36,6 +36,11 @@ class MenuController{
 		unsigned long pressedNext = 0;
 		unsigned long pressedPrev = 0;
 
+		unsigned long lastTime = 0;
+		int frames = 0;
+		int fps = 0;
+		void trackFPS();
+
 	public:
 		MenuController(Window*);
 

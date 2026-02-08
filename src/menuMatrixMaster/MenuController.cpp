@@ -14,6 +14,7 @@ MenuController::MenuController(Window* startWindow){
 void MenuController::run(){
 	this->processButton();
 	this->draw();
+	this->trackFPS();
 }
 
 void MenuController::draw(){
@@ -25,8 +26,8 @@ void MenuController::draw(){
 	display.print(activeWindow->getHeadline());
 	display.print(":");
 	display.print(activeWindow->getExtraInfromation());
-	display.print("|");
-	display.print(String(timeSinceLastUpdate));
+	display.setCursor(100,0);
+	display.print(String(fps));
 	display.print("|");
 	display.print(String(this->sc->getSize()));
 
@@ -146,4 +147,13 @@ void MenuController::oneWindowBack(){
 		Window* old = this->sc->pop();
 		this->activeWindow = old;
 	}
+}
+
+void MenuController::trackFPS(){
+  frames++;
+  if(millis() - lastTime >= 1000){
+    fps = frames;
+    frames = 0;
+    lastTime = millis();
+  }
 }
