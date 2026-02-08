@@ -9,12 +9,12 @@ class ChipInfo : public Menu{
 		ChipInfo();
 
 		//actions before and after
-		void preActions();
-		void postActions();
+		void preActions(){};
+		void postActions(){};
 
-		void buttonAction(byte);
+		void buttonAction(byte){};
 
-		void menuDraw();
+		void menuDraw(){};
 
 		String updateEntry(byte);
 };
