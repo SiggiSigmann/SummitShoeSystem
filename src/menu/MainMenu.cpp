@@ -2,11 +2,13 @@
 #include "main/FanControl.h"
 #include "main/Sensor.h"
 #include "main/ChipInfo.h"
+#include "main/DryMode.h"
 
 MainMenu::MainMenu() : Menu("Main"){
 	this->addEntry(MenuEntry{"FanControl",0,0});
 	this->addEntry(MenuEntry{"SensorView",0,1});
 	this->addEntry(MenuEntry{"ChipInfo",0,2});
+	this->addEntry(MenuEntry{"DryMode",0,3});
 
 }
 
@@ -31,6 +33,9 @@ void MainMenu::buttonAction(byte id){
 		case 2:
 			menuController->setActiveWindow(new ChipInfo());
 			break;
+		case 3:
+			menuController->setActiveWindow(new DryMode());
+			break;	
 		
 		default:
 			break;

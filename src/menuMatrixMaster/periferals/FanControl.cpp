@@ -4,10 +4,9 @@
 FanControl* fanControl = new FanControl();
 
 void FanControl::updateFanState(){
-    
+    //Serial.printf("%d %d %d\n", this->usePrio, this->getR(), this->getL());
     digitalWrite(FANR, this->getR());
     digitalWrite(FANL, this->getL());
-
 }
 
 bool FanControl::getR(){
@@ -37,5 +36,6 @@ void FanControl::setPrioL(bool active){
     this->prioFanL = active;
 }
 void FanControl::activatePrio(bool active){
+    Serial.println(active);
     this->usePrio = active;
 }

@@ -20,10 +20,10 @@ void FanControlUi::buttonAction(byte id){
 	switch (id)
 	{
 		case 0:
-			fanControl->setL(!fanControl->getL());
+			fanControl->setPrioL(!fanControl->getL());
 			break;
 		case 1:
-			fanControl->setR(!fanControl->getR());
+			fanControl->setPrioR(!fanControl->getR());
 			break;
 		default:
 			break;

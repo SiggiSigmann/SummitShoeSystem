@@ -18,7 +18,6 @@ void Menu::draw(){
 	this->drawingIdx = 0;
 
 	short amount = entries->size()<  4 ?  entries->size() : 4;
-
 	for(int i=0;i<amount;i++){
 		MenuEntry entry = entries->get(i+scrollingOffset);
 		switch (entry.type){
@@ -104,8 +103,6 @@ void Menu::drawScrollBar(){
 	//delete old 
 	display.fillRect(0,18,3,62,BLACK);
 	if(entries->size()<5) return;
-
-
 
 	//draw sliderline
 	display.drawFastVLine(1,18,44,WHITE);
@@ -200,7 +197,7 @@ void Menu::executeButtonAction(){
 
 void Menu::updateMenueEntry(){
 	MenuEntry activeEntry = entries->get(selectedIdx+scrollingOffset);
-	String newTest =  updateEntry(activeEntry.actionId);
+	String newTest = updateEntry(activeEntry.actionId);
 	activeEntry.text = newTest;
 	entries->set(selectedIdx+scrollingOffset,activeEntry);
 }

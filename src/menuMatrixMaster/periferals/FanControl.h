@@ -1,8 +1,8 @@
 #ifndef FanControl_H
 #define FanControl_H
 
-#define FANR 10
-#define FANL 3
+#define FANL 10
+#define FANR 3
 
 class FanControl{
     private:

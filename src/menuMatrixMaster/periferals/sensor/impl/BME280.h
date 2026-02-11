@@ -6,7 +6,7 @@
 
 class BME280:Sensor{
     private:
-        Adafruit_BME280 bme;
+        Adafruit_BME280* bme;
 
         float temp = 0;
         float pressure = 0;
@@ -15,14 +15,14 @@ class BME280:Sensor{
         //todo ts smoothing
 
     public:
-        BME280(Adafruit_BME280);
+        BME280(Adafruit_BME280*);
         void updateData();
 
         float getTemp();
         float getPressure();
         float getHumidity();
 
-        Adafruit_BME280 get(); 
+        Adafruit_BME280* get(); 
 };
 
 #endif

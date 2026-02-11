@@ -10,8 +10,8 @@ class FanControlUi : public Menu{
 		void draw();
 
 		//actions before and after
-		void preActions();
-		void postActions();
+		void preActions() override;
+		void postActions() override;
 
 		void buttonAction(byte);
 

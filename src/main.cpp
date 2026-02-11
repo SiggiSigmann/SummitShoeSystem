@@ -9,6 +9,7 @@
 #include "menuMatrixMaster/periferals/FanControl.h"
 #include "menuMatrixMaster/periferals/sensors.h"
 #include "menuMatrixMaster/periferals/display.h"
+#include "backgroundTastk/DryController.h"
 
 #define I2C_SDA 8
 #define I2C_SCL 9
@@ -55,7 +56,7 @@ void setup() {
   display.display();
   delay(50);
   
-  while (!bmeR.get().begin(0x76)) {
+  while (!bmeR.get()->begin(0x76)) {
     Serial.println("Retry connecting 0x76");
     delay(2000);
   }
@@ -63,7 +64,7 @@ void setup() {
   display.display();
   delay(50);
 
-  while (!bmeL.get().begin(0x77)) {
+  while (!bmeL.get()->begin(0x77)) {
     Serial.println("Retry connecting 0x77");
     delay(2000);
   }
@@ -71,8 +72,8 @@ void setup() {
   display.display();
   delay(50);
 
-  while (!bmeC.get().begin()) {
-    Serial.println("Retry connecting 0x74");
+  while (!bmeC.get()->begin()) {
+    Serial.println("Retry connecting spi");
     delay(2000);
   }
   display.println("center SPI BME OK");
@@ -159,4 +160,6 @@ void loop() {
   menuController->run();		//draw and handel Buttons
   updateSensors();
   display.clearDisplay();
+  dryControl.process();
+  fanControl->updateFanState();
 }

@@ -28,8 +28,8 @@ class Window{
 		virtual void buttonDown() = 0;
 
 		//actions before and after
-		void preActions();
-		void postActions();
+		virtual void preActions();
+		virtual void postActions();
 
 		//storge
 		virtual void onStorageChange() = 0;

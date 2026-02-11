@@ -132,6 +132,7 @@ void MenuController::setActiveWindow(Window* newWindow){
 	this->activeWindow = newWindow;
 }
 
+//todo ts do i need delete?
 void MenuController::windowBack(){
 	Window* lastWindow = this->sc->pop();
 	if(lastWindow == NULL) return;
