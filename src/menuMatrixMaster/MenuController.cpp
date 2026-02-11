@@ -21,10 +21,13 @@ void MenuController::draw(){
 	short timeSinceLastUpdate = millis()-lastUpdateTime;
 	lastUpdateTime = millis();
 
+	String clock = String(rtc.now().second());
+
 	display.fillRect(0,0,128,16,BLACK);
 	display.setCursor(0,0);
 	display.print(activeWindow->getHeadline());
 	display.print(":");
+	display.print(clock);
 	display.print(activeWindow->getExtraInfromation());
 	display.setCursor(100,0);
 	display.print(String(fps));

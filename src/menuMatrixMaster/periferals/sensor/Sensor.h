@@ -1,14 +1,10 @@
 #ifndef SENSOR_H
 #define SENSOR_H
 
-class Sensor{
+class SensorI{
 
 	public:
         
-        virtual void updateData();
-
-
-
-	
+        virtual void updateData();	
 };
 #endif

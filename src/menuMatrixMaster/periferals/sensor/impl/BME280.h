@@ -4,7 +4,7 @@
 #include "../Sensor.h"
 #include <Adafruit_BME280.h>
 
-class BME280:Sensor{
+class BME280:SensorI{
     private:
         Adafruit_BME280* bme;
 

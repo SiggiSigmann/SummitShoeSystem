@@ -85,6 +85,20 @@ void setup() {
   display.display();
   delay(50);
 
+  // initializing the rtc
+  while(!rtc.begin()) {
+    Serial.println("Retry connecting rtc");
+    delay(2000);
+  }
+
+  if(rtc.lostPower()) {
+    toastManager->addToast(new Toast("RTC lost Power", 2000));
+  }
+  rtc.disable32K();
+  display.println("RTC Setup");
+  display.display();  
+  delay(50);
+
   for(byte i = 0;i < 4; i++){
     display.setTextSize(2);
     display.setCursor(10,50);

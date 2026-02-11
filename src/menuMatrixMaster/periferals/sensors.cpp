@@ -9,3 +9,5 @@ void updateSensors(){
   bmeR.updateData();
   bmeC.updateData();
 }
+
+RTC_DS3231 rtc = RTC_DS3231();

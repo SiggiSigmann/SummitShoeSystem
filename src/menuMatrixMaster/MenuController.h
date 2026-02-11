@@ -5,6 +5,7 @@
 #include "base/ToastManager.h"
 #include "periferals/display.h"
 #include "periferals/pins.h"
+#include "periferals/sensors.h"
 
 #define LONGEPRESS 1000
 #define FREQUENZE 100
